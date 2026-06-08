@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daniel Romero – CV</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0f14;
+      --surface: #13161e;
+      --accent: #00e5ff;
+      --accent2: #7c4dff;
+      --text: #e8eaf0;
+      --muted: #7a7f8e;
+      --border: #1e2230;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Background grid */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: 0.4;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 60px 24px;
+    }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 64px;
+      animation: fadeUp 0.7s ease both;
+    }
+
+    .hero-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(52px, 9vw, 96px);
+      line-height: 0.9;
+      letter-spacing: 2px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    .hero-badge {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .hero-badge .label { font-size: 11px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; }
+    .hero-badge .value { font-size: 13px; color: var(--accent); margin-top: 4px; }
+
+    /* DIVIDER */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      margin-bottom: 48px;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+
+    /* SECTIONS */
+    .section {
+      margin-bottom: 48px;
+      animation: fadeUp 0.7s ease both;
+    }
+
+    .section-label {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 13px;
+      letter-spacing: 5px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* CARD */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 28px;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .card:hover {
+      border-color: var(--accent2);
+      transform: translateY(-2px);
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .card-sub {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .card-body {
+      font-size: 14px;
+      color: #9aa0b0;
+      line-height: 1.7;
+    }
+
+    /* SKILLS GRID */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 14px;
+    }
+
+    .skill-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .skill-item:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .skill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .skill-name {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    /* CONTACT */
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .contact-row:last-child { border-bottom: none; }
+
+    .contact-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .contact-info .clabel { font-size: 11px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+    .contact-info .cvalue { font-size: 14px; color: var(--text); margin-top: 2px; }
+
+    /* FOOTER */
+    .footer {
+      text-align: center;
+      margin-top: 64px;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .section:nth-child(1) { animation-delay: 0.1s; }
+    .section:nth-child(2) { animation-delay: 0.2s; }
+    .section:nth-child(3) { animation-delay: 0.3s; }
+    .section:nth-child(4) { animation-delay: 0.4s; }
+
+    @media (max-width: 600px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-badge { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <div class="hero-name">Daniel<br>Romero</div>
+      <div class="hero-sub">Ingeniería en Ciencias de la Computación</div>
+    </div>
+    <div class="hero-badge">
+      <div class="label">Universidad</div>
+      <div class="value">UPS Ecuador</div>
+      <div class="label" style="margin-top:10px">Disponible</div>
+      <div class="value">Sí</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SOBRE MÍ -->
+  <div class="section">
+    <div class="section-label">Sobre mí</div>
+    <div class="card">
+      <div class="card-body">
+        Estudiante de Ingeniería en Ciencias de la Computación con interés en infraestructura de redes,
+        bases de datos y soluciones tecnológicas. Con experiencia práctica en proyectos de
+        infraestructura física, instalación de equipos de red y configuración de hardware.
+        Orientado a la resolución de problemas técnicos y al aprendizaje continuo.
+      </div>
+    </div>
+  </div>
+
+  <!-- HABILIDADES -->
+  <div class="section">
+    <div class="section-label">Habilidades</div>
+    <div class="skills-grid">
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Bases de Datos</span></div>
+      <div class="skill-item"><div class="skill-dot" style="background:var(--accent2)"></div><span class="skill-name">Redes</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">HTML / CSS</span></div>
+      <div class="skill-item"><div class="skill-dot" style="background:var(--accent2)"></div><span class="skill-name">Infraestructura IT</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Rack & Switching</span></div>
+      <div class="skill-item"><div class="skill-dot" style="background:var(--accent2)"></div><span class="skill-name">GitHub</span></div>
+    </div>
+  </div>
+
+  <!-- EXPERIENCIA -->
+  <div class="section">
+    <div class="section-label">Experiencia</div>
+    <div class="card">
+      <div class="card-title">Proyecto de Infraestructura de Red</div>
+      <div class="card-sub">Instalación física · Guayaquil, Ecuador</div>
+      <div class="card-body">
+        Participé en la instalación y configuración de infraestructura de red, incluyendo
+        el montaje de rack y la instalación de switches. Trabajo enfocado en la organización
+        del cableado estructurado y la puesta en marcha de equipos de conectividad.
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACTO -->
+  <div class="section">
+    <div class="section-label">Contacto</div>
+    <div class="card">
+      <div class="contact-row">
+        <div class="contact-icon">✉</div>
+        <div class="contact-info">
+          <div class="clabel">Correo institucional</div>
+          <div class="cvalue">dromerod1@est.ups.edu.ec</div>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-icon">🎓</div>
+        <div class="contact-info">
+          <div class="clabel">Carrera</div>
+          <div class="cvalue">Ingeniería en Ciencias de la Computación – UPS</div>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-icon">💻</div>
+        <div class="contact-info">
+          <div class="clabel">GitHub</div>
+          <div class="cvalue">github.com/Dromero25906</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">Daniel Andres Romero De La Torre · 2025</div>
+</div>
+</body>
+</html>
